@@ -1,0 +1,26 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div style="text-align: center; margin: 20px auto; width: 80%;">
+  <h2>My Orders</h2>
+  <table border="1" cellpadding="10" style="margin: 0 auto; border-collapse: collapse;">
+    <tr>
+      <th>Order ID</th>
+      <th>Date</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+      <td>{{ order.id }}</td>
+      <td>{{ order.created_at }}</td>
+      <td>₹{{ order.total_cost }}</td>
+      <td><a href="{% url 'store:track_order' order.id %}">Track</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4">No orders found.</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

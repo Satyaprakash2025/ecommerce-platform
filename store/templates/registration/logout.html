@@ -1,0 +1,5 @@
+{% extends 'store/base.html' %}
+{% block content %}
+  <h2>You have been logged out</h2>
+  <p><a href="{% url 'store:login' %}">Login again</a> or go back to <a href="{% url 'store:product_list' %}">Home</a>.</p>
+{% endblock %}

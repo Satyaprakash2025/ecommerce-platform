@@ -1,0 +1,14 @@
+{% extends 'store/base.html' %}
+{% block content %}
+  <div class="product-detail">
+    <h2>{{ product.name }}</h2>
+    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" height="200" width="160">{% endif %}
+    <p>{{ product.description }}</p>
+    <p class="price">₹{{ product.price }}</p>
+    <form action="{% url 'store:cart_add' product.id %}" method="post">
+      {% csrf_token %}
+      <label>Qty: <input type="number" name="quantity" value="1" min="1"></label>
+      <button type="submit">Add to cart</button>
+    </form>
+  </div>
+{% endblock %}

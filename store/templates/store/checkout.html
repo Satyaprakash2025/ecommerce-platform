@@ -1,0 +1,75 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="checkout-container" style="max-width: 700px; margin: auto; padding: 30px; background: #fff; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+
+  <!-- Header -->
+  <h2 class="mb-4 text-center" style="font-weight: bold; color: #333;">Checkout</h2>
+  <p class="text-center text-muted mb-5">Please provide your details to complete the order</p>
+
+  <form method="post" class="checkout-form">
+    {% csrf_token %}
+
+    <!-- Personal Details -->
+    <h5 class="mb-3" style="color: #444;">👤 Personal Information</h5>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="first_name">First Name</label>
+        <input id="first_name" name="first_name" class="form-control" placeholder="John" required>
+      </div>
+      <br>
+      <div class="col-md-6 mb-3">
+        <label for="last_name">Last Name</label>
+        <input id="last_name" name="last_name" class="form-control" placeholder="Doe" required>
+      </div>
+      <br>
+    </div>
+
+    <div class="mb-3">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" class="form-control" placeholder="example@email.com" required>
+    </div>
+
+    <!-- Address Section -->
+    <h5 class="mt-4 mb-3" style="color: #444;">🏠 Shipping Address</h5>
+    <div class="mb-3">
+      <label for="address">Address</label>
+      <input id="address" name="address" class="form-control" placeholder="123 Main St" required>
+    </div>
+    <br>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="city">City</label>
+        <input id="city" name="city" class="form-control" placeholder="Bhubaneswar" required>
+      </div>
+      <br>
+      <div class="col-md-6 mb-3">
+        <label for="postal_code">Postal Code</label>
+        <input id="postal_code" name="postal_code" class="form-control" placeholder="751001" required>
+      </div>
+    </div>
+
+    <!-- Order Summary (Optional) -->
+    <h5 class="mt-4 mb-3" style="color: #444;">🛒 Order Summary</h5>
+    <div class="border rounded p-3 mb-4" style="background: #f9f9f9;">
+      {% for item in cart %}
+        <div class="d-flex justify-content-between mb-2">
+          <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+          <span>₹{{ item.total_price }}</span>
+        </div>
+      {% endfor %}
+      <hr>
+      <div class="d-flex justify-content-between">
+        <strong>Total:</strong>
+        <strong>₹{{ cart.get_total_price }}</strong>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="text-center">
+      <button type="submit" class="btn btn-success btn-lg px-5">✅ Place Order</button>
+      <a href="{% url 'store:cart_detail' %}" class="btn btn-outline-secondary btn-lg px-4 ms-3">🛍️ Back to Cart</a>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

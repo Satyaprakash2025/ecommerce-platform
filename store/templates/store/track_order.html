@@ -1,0 +1,36 @@
+<h2>Track Order #{{ order.id }}</h2>
+<p><strong>Product(s):</strong></p>
+<ul>
+  {% for item in order.items.all %}
+    <li>{{ item.product.name }} (x{{ item.quantity }}) - ₹{{ item.price }}</li>
+  {% endfor %}
+</ul>
+
+<p><strong>Current Status:</strong> {{ order.get_status_display }}</p>
+<p><strong>Ordered on:</strong> {{ order.created_at }}</p>
+
+<!-- Tracking Progress Bar -->
+<div style="margin: 20px 0; padding: 10px;">
+  <div style="display: flex; justify-content: space-between; font-weight: bold;">
+    <span {% if order.status in "pending processing shipped out_for_delivery delivered" %}style="color: green;"{% endif %}>Pending</span>
+    <span {% if order.status in "processing shipped out_for_delivery delivered" %}style="color: green;"{% endif %}>Processing</span>
+    <span {% if order.status in "shipped out_for_delivery delivered" %}style="color: green;"{% endif %}>Shipped</span>
+    <span {% if order.status in "out_for_delivery delivered" %}style="color: green;"{% endif %}>Out for Delivery</span>
+    <span {% if order.status == "delivered" %}style="color: green;"{% endif %}>Delivered</span>
+  </div>
+  <div style="height: 6px; background: #ddd; margin-top: 10px; border-radius: 4px;">
+    <div style="
+    height :6px;
+    border-radius: 4px;
+    background:green;
+    width: {% if order.status == 'pending' %}20%
+           {% elif order.status == 'processing' %}40%
+           {% elif order.status ==  'shipped' %}60%
+           {% elif order.status == 'out_for_delivery' %}80%
+           {% elif order.status == 'delivered' %}100%
+           {% else %}0%
+           {% endif %};">
+
+    </div>
+  </div>
+</div>

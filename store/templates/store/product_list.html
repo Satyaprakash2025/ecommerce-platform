@@ -1,0 +1,55 @@
+{% extends 'store/base.html' %}
+{% block title %}Products - My Shop{% endblock %}
+{% block content %}
+
+<!-- Top Navigation Bar -->
+<div class="top-bar">
+  <!-- Left: Buttons -->
+  <div class="top-left">
+    <a href="{% url 'store:my_orders' %}" class="btn btn-orders">📦 My Orders</a>
+    <a href="{% url 'store:cart_detail' %}" class="btn btn-cart">🛒 My Cart</a>
+  </div>
+
+  <!-- Right: Search -->
+  <form method="get" action="{% url 'store:search' %}" class="search-form-inline">
+    <input type="text" name="q" placeholder="🔍 Search products..." value="{{ request.GET.q|default:'' }}" class="search-input">
+    
+    <select name="category" class="category-select">
+      <option value="">All Categories</option>
+      {% for cat in categories %}
+        <option value="{{ cat.slug }}" {% if category and category.slug == cat.slug %}selected{% endif %}>
+          {{ cat.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-search">Search</button>
+  </form>
+</div>
+
+<h2 class="section-title">✨ Our Products</h2>
+
+<!-- Product Grid -->
+<div class="product-grid">
+  {% for product in products %}
+    <div class="product-card">
+      <a href="{% url 'store:product_detail' slug=product.slug %}">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% endif %}
+        <h3>{{ product.name }}</h3>
+      </a>
+      <p class="price">₹{{ product.price }}</p>
+
+      <form action="{% url 'store:cart_add' product.id %}" method="post" class="add-cart-form">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1" class="qty-input">
+        <button type="submit" class="btn btn-add">➕ Add to Cart</button>
+      </form>
+    </div>
+  {% empty %}
+    <p class="no-products">No products available.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}
